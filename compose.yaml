@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:19-alpine
+    container_name: postgres_sql_lab
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sql_lab
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: lab_password
+    ports:
+      - "5432:5432"
+    volumes:
+      # Named volume so database state persists across container restarts
+      - pg_lab_data:/var/lib/postgresql/data
+      # Automatically runs in alphabetical order on first database initialization
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_user -d sql_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_lab_data:
