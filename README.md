@@ -119,6 +119,28 @@ SELECT 'inventory_ledger', COUNT(*) FROM inventory_ledger;
 ```
 to exit psql.
 
+## Docker Install (optional)
+
+Common Commands using ```compose.yaml
+# Start PostgreSQL in the background (runs schema.sql and seed.sql automatically on first boot)
+```shell
+docker compose up -d
+```
+
+# Connect directly using psql inside the container (no local psql install needed)
+```shell
+docker compose exec postgres psql -U lab_user -d sql_lab
+```
+
+# Run solutions.sql from your host directory
+```shell
+docker compose exec -T postgres psql -U lab_user -d sql_lab -v ON_ERROR_STOP=1 < solutions.sql
+```
+
+# Wipe the volume and rebuild from scratch anytime
+```shell
+docker compose down -v && docker compose up -d
+```
 
 ## Step 4: Work Through Exercises & Check solutions.sql
 
