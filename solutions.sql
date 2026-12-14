@@ -95,6 +95,10 @@ BEGIN;
     RETURNING product_id, sku, name, unit_price;
 ROLLBACK;
 
+--=============================================================================
+-- Intermediate Exercises (Lessons 7-14)
+--=============================================================================
+
 -- ----------------------------------------------------------------------------
 -- Exercise 6 (Lesson 7 — CTEs & EXISTS)
 -- Active users who have never placed an order, using NOT EXISTS.
