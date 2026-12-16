@@ -18,6 +18,12 @@ Install PostgreSQL locally for your operating system if you do not already have 
 
 * **Linux (Debian / Ubuntu):**
 
+Update your APT sources to include PostgreSQL version 19. Debian defaults to version 17.
+```shell
+sudo apt install -y postgresql-common
+sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
+```
+
 ```shell
   sudo apt update && sudo apt install -y postgresql postgresql-client
 ```
@@ -55,10 +61,16 @@ git clone https://github.com/purelydigital-lab/postgres.git postgres-sql-lab
 cd postgres-sql-lab
 ```
 
+### Create a PostgreSQL Role based on system user
+
+```shell
+sudo -u postgres createuser -s "$USER"
+```
+
 ### Create a dedicated database named sql_lab so your practice tables stay separate from system or project databases:
 
 ```shell
-createdb sql_lab
+sudo -u postgres createdb -O "$USER" sql_lab
 ```
 
 *If createdb prompts for a superuser on Linux, run:* 
@@ -83,6 +95,9 @@ Run schema.sql first to build the saas_commerce schema and tables, then run seed
 
 ```shell
 psql -d sql_lab -v ON_ERROR_STOP=1 -f schema.sql
+```
+
+```sql
 psql -d sql_lab -v ON_ERROR_STOP=1 -f seed.sql
 ```
 
@@ -100,6 +115,7 @@ Inside psql, run:
 SET search_path TO saas_commerce, public;
 \dt
 ```
+
 ```sql
 SELECT 'organizations' AS table_name, COUNT(*) AS rows FROM organizations
 UNION ALL
@@ -144,13 +160,7 @@ docker compose down -v && docker compose up -d
 
 ## Step 4: Work Through Exercises & Check solutions.sql
 
-Open exercises.md and attempt each query in psql (or your preferred SQL editor connected to sql_lab).
-
-Compare your results and query structure against solutions.sql:
-
-```shell
-psql -d sql_lab -v ON_ERROR_STOP=1 -f solutions.sql
-```
+Open PostgeSQL Course Exercises & Soutions.pdf and attempt each query in psql (or your preferred SQL editor connected to sql_lab).
 
 ## Optional: Scale Up to ~500,000 Orders (Lessons 12–14)
 
